@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: 0BSD
 //
 // onze/core/rng.cpp -- Philox4x32-10, SplitMix64, and deterministic variates.
+//
+// All distribution functions live here rather than in rng.h so they are always
+// compiled with the core's floating-point flags (see core/fp.h).
 
 #include "onze/core/rng.h"
 
@@ -50,7 +53,8 @@ std::uint64_t rng(
     std::uint32_t tick,
     std::uint32_t index
 ) {
-    // Whiten seed into an uncorrelated 64-bit Philox key.
+    // Whiten seed into an uncorrelated 64-bit Philox key (bijective) and place
+    // stream in the fourth counter lane so distinct coordinates never collide.
     const std::uint64_t key = splitmix64(seed);
     const auto out = philox4x32_10(
         {entity, tick, index, static_cast<std::uint32_t>(stream)},
@@ -89,6 +93,9 @@ double normal(std::uint64_t u) {
 double uniform(double lo, double hi, std::uint64_t u) {
     return lo + (hi - lo) * uniform01(u);
 }
+
+// Defined out-of-line so caller FP flags (e.g. fast-math) cannot alter the comparison.
+bool bernoulli(double p, std::uint64_t u) { return uniform01(u) < p; }
 
 double gumbel(std::uint64_t u) {
     // Inverse-CDF Gumbel; uniform01() stays strictly in (0, 1), avoiding

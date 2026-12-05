@@ -11,8 +11,8 @@
 // musl's changes are under the MIT License. See THIRD_PARTY_NOTICES.md.
 //
 // Changes: Copyright (C) 2026 Jinyu Yang. BSD Zero Clause License, see LICENSE.
-//   - Ported to C++. Bit access with std::memcpy. std::ldexp in exp, 
-// std::frexp in log.
+//   - Ported to C++. Bit access with std::memcpy. std::ldexp in exp,
+//     std::frexp in log.
 //   - rem_pio2: folds |x| > 1.6e6 with std::remainder by the double 2*pi.
 //     fdlibm uses Payne-Hanek reduction here.
 //
@@ -20,6 +20,8 @@
 //   - asin, acos: atan2(x, sqrt((1-x)*(1+x))).
 //   - pow: exp(y*log(x)). The error increases with |y*log(x)|.
 //   - erf: power series for |x| < 3, continued fraction for 3 <= |x| < 6.
+//   - ticks_ceil: guarded ceil(60*x - 1e-9), defined here so caller FP flags
+//     cannot contract 60.0 * seconds - 1e-9 and flip tick boundaries.
 
 /* Notice from __rem_pio2.c, unchanged: */
 /*
@@ -376,6 +378,11 @@ double erf(double x) {
     r = 1.0 - exp(-ax * ax) / ((ax + f) * 1.77245385090551602730);
   }
   return x < 0.0 ? -r : r;
+}
+
+// Kept out-of-line so caller FP flags cannot FMA-contract 60.0 * seconds - 1e-9.
+int ticks_ceil(double seconds) {
+  return static_cast<int>(std::ceil(60.0 * seconds - 1e-9));
 }
 
 }  // namespace onze::dmath

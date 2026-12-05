@@ -9,9 +9,14 @@
 //          (seed, stream, entity, tick, index) -> uint64_t
 //
 // Any draw can be reproduced in isolation regardless of execution order or
-// thread scheduling. Two different coordinates never give Philox the same
-// (key, counter) input. Math functions (sqrt, log, cos) routes through 
-// onze::dmath instead of <cmath> for cross-platform reproducibility.
+// thread scheduling. `seed` is whitened into the 64-bit Philox key and
+// (entity, tick, index, stream) fills the 128-bit counter, so two different
+// coordinates never give Philox the same (key, counter) input.
+//
+// All distributions are defined in rng.cpp under the core's floating-point
+// flags (core/fp.h), and math functions (sqrt, log, cos) route through
+// onze::dmath instead of <cmath> so every caller gets the same bits on every
+// run of one build regardless of the caller's own flags.
 //
 // Backed by Philox4x32-10 (Salmon et al., "Parallel Random Numbers: As Easy
 // as 1, 2, 3", 2011) with SplitMix64 key whitening.
@@ -58,7 +63,7 @@ constexpr std::uint32_t rng_index(
 }
 
 // -----------------------------------------------------------------------------
-// Distributions
+// Distributions (defined out-of-line in rng.cpp under the core's FP flags)
 // -----------------------------------------------------------------------------
 
 /// Midpoint-quantized uniform float strictly inside (0, 1): [2^-24, 1 - 2^-24].
@@ -78,9 +83,7 @@ double uniform(double lo, double hi, std::uint64_t u);
 
 /// Bernoulli trial with success probability p in [0, 1].
 /// Guaranteed false for p <= 0 and true for p >= 1.
-inline bool bernoulli(double p, std::uint64_t u) {
-    return uniform01(u) < p;
-}
+bool bernoulli(double p, std::uint64_t u);
 
 // -----------------------------------------------------------------------------
 // Low-level primitives

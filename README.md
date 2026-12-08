@@ -3,7 +3,7 @@
 A physics-driven 11v11 football (soccer) match engine.
 
 > **Status: pre-alpha.**
-> OnzeEngine currently exists as a detailed specification paired with a Python verification lab used to validate the physics, mathematics, and tick-cost models. The C++20 engine is not built yet—implementation begins at Milestone M0. APIs, file formats, and tunable parameters are subject to change without notice.
+> Milestone M0 in progress. OnzeEngine is in early C++20 implementation alongside its specification (spec/) and Python verification lab (lab/). It does not yet build a runnable match binary; APIs, file formats, and tunable parameters are subject to change without notice.
 
 ## Overview
 Most football simulators are either arcade-like, heavily abstracted, probability-driven, or closed-source. **OnzeEngine** simulates a full 11v11 match with physics-based models fitted to public measurements and with bounded human decisions, not outcome tables, while staying fast and explainable.

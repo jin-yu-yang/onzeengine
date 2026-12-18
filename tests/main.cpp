@@ -7,13 +7,13 @@
 // Runs every registered TEST(name) whose name contains `filter` (or all tests
 // when omitted), isolating uncaught exceptions per test so remaining tests run.
 
-#include "test.h"
-
 #include <chrono>
 #include <cstdio>
 #include <cstring>
 #include <exception>
 #include <vector>
+
+#include "test.h"
 
 namespace onze_test {
 

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Jinyu Yang
 // SPDX-License-Identifier: 0BSD
 //
-// onze/core/rng.h -- counter-based random number generator (CBRNG) that 
+// onze/core/rng.h -- counter-based random number generator (CBRNG) that
 // is order-independent and thread-safe
 //
 // Every random draw is a function of a five-tuple coordinate:
-// 
+//
 //          (seed, stream, entity, tick, index) -> uint64_t
 //
 // Any draw can be reproduced in isolation regardless of execution order or
@@ -31,35 +31,27 @@ namespace onze {
 /// Independent substreams encoded in the Philox counter. 0 is reserved.
 /// Append-only: do not renumber or reuse IDs, or replay determinism breaks.
 enum class Stream : std::uint32_t {
-    Decision = 1,
-    Keeper = 2,
-    Perception = 3,
-    Team = 4,
-    Execution = 5,
-    Timing = 6,
-    Contest = 7,
-    Balance = 8,
-    Referee = 9,
-    Form = 10,
-    Scenario = 11,
+  Decision = 1,
+  Keeper = 2,
+  Perception = 3,
+  Team = 4,
+  Execution = 5,
+  Timing = 6,
+  Contest = 7,
+  Balance = 8,
+  Referee = 9,
+  Form = 10,
+  Scenario = 11,
 };
 
 /// Returns 64 deterministic pseudorandom bits for the given coordinate.
-std::uint64_t rng(
-    std::uint64_t seed,
-    Stream stream,
-    std::uint32_t entity,
-    std::uint32_t tick,
-    std::uint32_t index
-);
+std::uint64_t rng(std::uint64_t seed, Stream stream, std::uint32_t entity, std::uint32_t tick,
+                  std::uint32_t index);
 
 /// Packs a (block, k) pair to a flat draw index for rng().
 /// Precondition: block < 65536 and k < 65536.
-constexpr std::uint32_t rng_index(
-    std::uint32_t block, 
-    std::uint32_t k
-) {
-    return 65536u * block + k; 
+constexpr std::uint32_t rng_index(std::uint32_t block, std::uint32_t k) {
+  return 65536u * block + k;
 }
 
 // -----------------------------------------------------------------------------
@@ -91,10 +83,8 @@ bool bernoulli(double p, std::uint64_t u);
 
 /// 10-round Philox4x32 bijection mapping a 128-bit counter and 64-bit key
 /// to four 32-bit pseudorandom words.
-std::array<std::uint32_t, 4> philox4x32_10(
-    std::array<std::uint32_t, 4> ctr,
-    std::array<std::uint32_t, 2> key
-);
+std::array<std::uint32_t, 4> philox4x32_10(std::array<std::uint32_t, 4> ctr,
+                                           std::array<std::uint32_t, 2> key);
 
 /// Single-step SplitMix64 hash (Weyl increment + Stafford Mix13 finalizer).
 std::uint64_t splitmix64(std::uint64_t x);

@@ -46,12 +46,14 @@ double asin(double x);
 double acos(double x);
 double exp(double x);
 double log(double x);
-double pow(double x, double y);   // x > 0, or x == 0 with y > 0
+double pow(double x, double y);  // x > 0, or x == 0 with y > 0
 double erf(double x);
 
 ONZE_FP_INLINE double sqrt(double x) { return std::sqrt(x); }
 ONZE_FP_INLINE double hypot(double x, double y) { return std::sqrt(x * x + y * y); }
-ONZE_FP_INLINE double hypot(double x, double y, double z) { return std::sqrt(x * x + y * y + z * z); }
+ONZE_FP_INLINE double hypot(double x, double y, double z) {
+  return std::sqrt(x * x + y * y + z * z);
+}
 
 // Angle to [-pi, pi] (IEEE remainder, exact).
 ONZE_FP_INLINE double wrap(double a) { return std::remainder(a, 6.283185307179586476925286766559); }

@@ -109,11 +109,11 @@ constexpr double kInvPio2 = 6.36619772367581382433e-01, kPio2_1 = 1.570796326734
                  kPio2_1t = 6.07710050650619224932e-11, kPio2_2 = 6.07710050630396597660e-11,
                  kPio2_2t = 2.02226624879595063154e-21, kPio2_3 = 2.02226624871116645580e-21,
                  kPio2_3t = 8.47842766036889956997e-32;
-constexpr double kToInt = 6755399441055744.0;   // 1.5 * 2^52
+constexpr double kToInt = 6755399441055744.0;  // 1.5 * 2^52
 
 int rem_pio2(double x, double y[2]) {
   if (std::fabs(x) > 1.6e6) x = std::remainder(x, 6.283185307179586476925286766559);
-  const double fn = (x * kInvPio2 + kToInt) - kToInt;   // round to nearest
+  const double fn = (x * kInvPio2 + kToInt) - kToInt;  // round to nearest
   const int n = static_cast<int>(fn);
   double r = x - fn * kPio2_1;
   double w = fn * kPio2_1t;
@@ -170,15 +170,19 @@ double sin(double x) {
   if (!std::isfinite(x)) return std::numeric_limits<double>::quiet_NaN();
   const double ax = std::fabs(x);
   if (ax <= kPio4) {
-    if (ax < 7.450580596923828125e-09) return x;   // |x| < 2^-27
+    if (ax < 7.450580596923828125e-09) return x;  // |x| < 2^-27
     return k_sin(x, 0.0, false);
   }
   double y[2];
   switch (rem_pio2(x, y) & 3) {
-    case 0: return k_sin(y[0], y[1], true);
-    case 1: return k_cos(y[0], y[1]);
-    case 2: return -k_sin(y[0], y[1], true);
-    default: return -k_cos(y[0], y[1]);
+    case 0:
+      return k_sin(y[0], y[1], true);
+    case 1:
+      return k_cos(y[0], y[1]);
+    case 2:
+      return -k_sin(y[0], y[1], true);
+    default:
+      return -k_cos(y[0], y[1]);
   }
 }
 
@@ -191,10 +195,14 @@ double cos(double x) {
   }
   double y[2];
   switch (rem_pio2(x, y) & 3) {
-    case 0: return k_cos(y[0], y[1]);
-    case 1: return -k_sin(y[0], y[1], true);
-    case 2: return -k_cos(y[0], y[1]);
-    default: return k_sin(y[0], y[1], true);
+    case 0:
+      return k_cos(y[0], y[1]);
+    case 1:
+      return -k_sin(y[0], y[1], true);
+    case 2:
+      return -k_cos(y[0], y[1]);
+    default:
+      return k_sin(y[0], y[1], true);
   }
 }
 
@@ -202,7 +210,7 @@ double atan(double x) {
   if (std::isnan(x)) return x;
   const bool neg = std::signbit(x);
   double ax = std::fabs(x);
-  if (ax >= 7.378697629483820646e19) {   // |x| >= 2^66
+  if (ax >= 7.378697629483820646e19) {  // |x| >= 2^66
     return neg ? -kAtanHi[3] : kAtanHi[3];
   }
   int id;
@@ -227,7 +235,8 @@ double atan(double x) {
   const double xr = (id < 0) ? x : ax;
   const double z = xr * xr;
   const double w = z * z;
-  const double s1 = z * (kAT[0] + w * (kAT[2] + w * (kAT[4] + w * (kAT[6] + w * (kAT[8] + w * kAT[10])))));
+  const double s1 =
+      z * (kAT[0] + w * (kAT[2] + w * (kAT[4] + w * (kAT[6] + w * (kAT[8] + w * kAT[10])))));
   const double s2 = w * (kAT[1] + w * (kAT[3] + w * (kAT[5] + w * (kAT[7] + w * kAT[9]))));
   if (id < 0) return xr - xr * (s1 + s2);
   const double r = kAtanHi[id] - ((xr * (s1 + s2) - kAtanLo[id]) - xr);
@@ -241,42 +250,57 @@ double atan2(double y, double x) {
   if (y == 0.0) {
     switch (m) {
       case 0:
-      case 1: return y;
-      case 2: return kPi;
-      default: return -kPi;
+      case 1:
+        return y;
+      case 2:
+        return kPi;
+      default:
+        return -kPi;
     }
   }
   if (x == 0.0) return (m & 1) ? -kHalfPi : kHalfPi;
   if (std::isinf(x)) {
     if (std::isinf(y)) {
       switch (m) {
-        case 0: return kPio4;
-        case 1: return -kPio4;
-        case 2: return 3.0 * kPio4;
-        default: return -3.0 * kPio4;
+        case 0:
+          return kPio4;
+        case 1:
+          return -kPio4;
+        case 2:
+          return 3.0 * kPio4;
+        default:
+          return -3.0 * kPio4;
       }
     }
     switch (m) {
-      case 0: return 0.0;
-      case 1: return -0.0;
-      case 2: return kPi;
-      default: return -kPi;
+      case 0:
+        return 0.0;
+      case 1:
+        return -0.0;
+      case 2:
+        return kPi;
+      default:
+        return -kPi;
     }
   }
   if (std::isinf(y)) return (m & 1) ? -kHalfPi : kHalfPi;
   const int ey = exponent(y), ex = exponent(x);
-  if (ey - ex > 64) return (m & 1) ? -kHalfPi : kHalfPi;   // |y/x| > 2^64
+  if (ey - ex > 64) return (m & 1) ? -kHalfPi : kHalfPi;  // |y/x| > 2^64
   double z;
   if ((m & 2) && ex - ey > 64) {
-    z = 0.0;                                               // |y/x| < 2^-64, x < 0
+    z = 0.0;  // |y/x| < 2^-64, x < 0
   } else {
     z = atan(std::fabs(y / x));
   }
   switch (m) {
-    case 0: return z;
-    case 1: return -z;
-    case 2: return kPi - (z - kPiLo);
-    default: return (z - kPiLo) - kPi;
+    case 0:
+      return z;
+    case 1:
+      return -z;
+    case 2:
+      return kPi - (z - kPiLo);
+    default:
+      return (z - kPiLo) - kPi;
   }
 }
 
@@ -297,8 +321,8 @@ double exp(double x) {
   const double ax = std::fabs(x);
   double hi, lo;
   int k;
-  if (ax > 0.34657359027997264) {              // |x| > 0.5 ln2
-    if (ax >= 1.0397207708399179) {            // |x| >= 1.5 ln2
+  if (ax > 0.34657359027997264) {    // |x| > 0.5 ln2
+    if (ax >= 1.0397207708399179) {  // |x| >= 1.5 ln2
       k = static_cast<int>(kInvLn2 * x + (x < 0.0 ? -0.5 : 0.5));
     } else {
       k = x < 0.0 ? -1 : 1;
@@ -306,7 +330,7 @@ double exp(double x) {
     hi = x - k * kLn2Hi;
     lo = k * kLn2Lo;
     x = hi - lo;
-  } else if (ax > 3.7252902984619140625e-09) { // |x| > 2^-28
+  } else if (ax > 3.7252902984619140625e-09) {  // |x| > 2^-28
     k = 0;
     hi = x;
     lo = 0.0;
@@ -326,12 +350,12 @@ double log(double x) {
   if (std::isinf(x)) return x;
   if (x == 1.0) return 0.0;
   int k;
-  double m = std::frexp(x, &k);                // x = m * 2^k, m in [0.5, 1)
+  double m = std::frexp(x, &k);  // x = m * 2^k, m in [0.5, 1)
   if (m < 0.70710678118654752440) {
     m *= 2.0;
     k -= 1;
   }
-  const double f = m - 1.0;                    // m in [sqrt(2)/2, sqrt(2))
+  const double f = m - 1.0;  // m in [sqrt(2)/2, sqrt(2))
   const double hfsq = 0.5 * f * f;
   const double s = f / (2.0 + f);
   const double z = s * s;
@@ -381,8 +405,6 @@ double erf(double x) {
 }
 
 // Kept out-of-line so caller FP flags cannot FMA-contract 60.0 * seconds - 1e-9.
-int ticks_ceil(double seconds) {
-  return static_cast<int>(std::ceil(60.0 * seconds - 1e-9));
-}
+int ticks_ceil(double seconds) { return static_cast<int>(std::ceil(60.0 * seconds - 1e-9)); }
 
 }  // namespace onze::dmath

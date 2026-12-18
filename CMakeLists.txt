@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Jinyu Yang
 cmake_minimum_required(VERSION 3.20)
 project(onzeengine VERSION 0.1.0 LANGUAGES CXX)
 

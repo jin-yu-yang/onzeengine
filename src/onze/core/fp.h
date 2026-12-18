@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2026 Jinyu Yang
+//
 // Floating-point code in headers
 //
 // The core is compiled with fixed floating-point flags. A function that is defined

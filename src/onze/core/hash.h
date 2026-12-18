@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: 0BSD
-// Copyright (C) 2026 Jinyu Yang
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2026 Jinyu Yang
 //
 // src/onze/core/hash.h -- xxHash64, streaming. The state hash feeds it the
 // canonical byte stream of the field visitor, so padding bytes never enter a hash.

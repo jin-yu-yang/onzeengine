@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Jinyu Yang
 """Print the lab tables as Markdown and write the golden CSV files.
 
 Run from lab/:  python -m fmelab.report  [--no-golden] [--mc N]

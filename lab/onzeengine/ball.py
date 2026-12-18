@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Jinyu Yang
 """Ball model
 
 World frame: x along the pitch, y across, z up. SI units. Spin w is in rad/s.

@@ -1,5 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // SPDX-FileCopyrightText: 2026 Jinyu Yang
-// SPDX-License-Identifier: 0BSD
 //
 // onze/core/rng.cpp -- Philox4x32-10, SplitMix64, and deterministic variates.
 //

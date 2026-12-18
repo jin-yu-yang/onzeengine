@@ -1,5 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // SPDX-FileCopyrightText: 2026 Jinyu Yang
-// SPDX-License-Identifier: 0BSD
 //
 // onze/core/rng.h -- counter-based random number generator (CBRNG) that
 // is order-independent and thread-safe

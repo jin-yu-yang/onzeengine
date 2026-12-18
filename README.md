@@ -41,5 +41,4 @@ OnzeEngine is built on public knowledge and its own tunable parameters.
 * **Football Analytics & Science:** Grounded in the IFAB Laws of the Game, public event and tracking datasets (such as StatsBomb open data), sports-science literature on biomechanics, and modern spatial analytics (pitch control, Expected Threat / xT, and xG). Any parameter lacking direct empirical backing is explicitly marked as a tunable baseline.
 
 ## License
-
-BSD Zero Clause License (0BSD). See [LICENSE](LICENSE).
+Code under GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later). See [LICENSE](LICENSE). Specification in `spec/` under CC0 1.0 via [spec/LICENSE](spec/LICENSE).

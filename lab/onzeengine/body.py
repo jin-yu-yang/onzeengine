@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Jinyu Yang
 """Upright locomotion, and the reach times
 
 Bodies move in the ground plane (x, y). One tick is 1/60 s. Angles are in radians.

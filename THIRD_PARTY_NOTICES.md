@@ -1,7 +1,7 @@
 # Third-Party Notices
 
-This project is licensed under the BSD Zero Clause License (see `LICENSE`),
-except for third-party components noted below.
+This project is licensed under GNU Lesser General Public License v2.1 or later
+(see `LICENSE`), and incorporates the third-party components noted below.
 
 ---
 

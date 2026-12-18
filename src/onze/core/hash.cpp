@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: 0BSD
-// Copyright (C) 2026 Jinyu Yang
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2026 Jinyu Yang
 //
 // src/onze/core/hash.cpp -- xxHash64 by Yann Collet.
 //

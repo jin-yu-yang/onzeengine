@@ -1,5 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // SPDX-FileCopyrightText: 2026 Jinyu Yang
-// SPDX-License-Identifier: 0BSD
 //
 // tests/main.cpp -- test registry storage and command-line runner for `onze_tests`.
 //

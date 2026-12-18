@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: SunPro AND MIT AND 0BSD
+// SPDX-License-Identifier: SunPro AND MIT AND LGPL-2.1-or-later
 //
 // onze::dmath implementation. See dmath.h.
 //
@@ -10,7 +10,7 @@
 //   exp, log      <- exp.c, log.c
 // musl's changes are under the MIT License. See THIRD_PARTY_NOTICES.md.
 //
-// Changes: Copyright (C) 2026 Jinyu Yang. BSD Zero Clause License, see LICENSE.
+// Changes: Copyright (C) 2026 Jinyu Yang. LGPL-2.1-or-later, see LICENSE.
 //   - Ported to C++. Bit access with std::memcpy. std::ldexp in exp,
 //     std::frexp in log.
 //   - rem_pio2: folds |x| > 1.6e6 with std::remainder by the double 2*pi.

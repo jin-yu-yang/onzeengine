@@ -1,5 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // SPDX-FileCopyrightText: 2026 Jinyu Yang
-// SPDX-License-Identifier: 0BSD
 //
 // tests/test.h -- minimal test harness with no external dependencies.
 //

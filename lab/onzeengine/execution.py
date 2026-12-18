@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 Jinyu Yang
 """Touch error model.
 
 Angles are in radians inside the code. The σ0 table keeps the spec's degrees.
